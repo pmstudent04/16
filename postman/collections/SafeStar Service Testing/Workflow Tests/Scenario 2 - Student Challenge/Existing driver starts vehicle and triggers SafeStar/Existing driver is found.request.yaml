@@ -18,9 +18,21 @@ auth:
 scripts:
   - type: afterResponse
     code: |-
+      const qa_workshop_package = pm.require('@postvehicle-enterprise-team-f9a8f361-8aa7-49d5-ae4d-7659dcdf/qa_workshop_package');
       pm.test("SafetyScore is a number", function () {
           var jsonData = pm.response.json();
-          pm.expect(jsonData.safetyScore).to.be.a('string');
+          pm.expect(jsonData.safetyScore).to.be.a('number');
+
       });
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("SafetyScore between 0 and 100"), function () {
+          pm.expect(jsonData.safetyScore).to.be.above(-1);
+          pm.expect(jsonData.safetyScore).to.be.below(101);
+      };
     language: text/javascript
+    packages:
+      "@postvehicle-enterprise-team-f9a8f361-8aa7-49d5-ae4d-7659dcdf/qa_workshop_package":
+        id: 019dd56c-d023-727c-a402-d0adb2713005
 order: 1000
