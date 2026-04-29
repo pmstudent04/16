@@ -18,8 +18,12 @@ auth:
 scripts:
   - type: afterResponse
     code: |-
+      const qaWorkshopPackage = pm.require('@postvehicle-enterprise-team-f9a8f361-8aa7-49d5-ae4d-7659dcdf/qa_workshop_package');
       pm.test("Status code is 200", function () {
           pm.response.to.have.status(200);
       });
     language: text/javascript
+    packages:
+      "@postvehicle-enterprise-team-f9a8f361-8aa7-49d5-ae4d-7659dcdf/qa_workshop_package":
+        id: 019dd56c-d023-727c-a402-d0adb2713005
 order: 2000
